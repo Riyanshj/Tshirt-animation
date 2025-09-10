@@ -1,0 +1,288 @@
+/* General Body & Canvas Styling */
+body {
+    margin: 0;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f0f0f0;
+    color: #fff;
+    overflow: hidden;
+}
+
+#c {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+}
+
+/* --- New Controls Panel Styling --- */
+#controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    width: 300px;
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 10;
+}
+
+/* Main Buttons */
+.main-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-primary, .btn-secondary, .btn-export {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #f0f0f0;
+    color: #1a1a1a;
+}
+.btn-primary:hover {
+    background-color: #fff;
+}
+
+.btn-secondary {
+    background-color: #333;
+    color: #888;
+    cursor: not-allowed;
+}
+
+/* --- Accordion Menu Styling --- */
+.accordion {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #333;
+}
+
+.accordion-header {
+    width: 100%;
+    background: none;
+    border: none;
+    color: #fff;
+    padding: 15px 5px;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.accordion-header i {
+    transition: transform 0.3s ease;
+}
+
+.accordion-header.active i {
+    transform: rotate(180deg);
+}
+
+.pro-tag {
+    background-color: #7e22ce;
+    color: #fff;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    padding: 0 10px;
+}
+
+.accordion-content.active {
+    /* Set a max-height large enough for your content */
+    max-height: 300px;
+    padding: 10px 10px 20px 10px;
+}
+
+/* Styling for content inside accordion */
+.accordion-content input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 8px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.accordion-content input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.checkbox-row {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+    color: #fff;
+}
+
+/* Design List & Transform Controls */
+#design-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 15px 0;
+    max-height: 150px;
+    overflow-y: auto;
+}
+#design-list li {
+    background: #333;
+    padding: 8px 12px;
+    border-radius: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+}
+.button-group button {
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.button-group button:hover {
+    background: #555;
+}
+
+/* Export Section */
+.export-section {
+    margin-top: auto; /* Pushes export button to the bottom */
+}
+.btn-export {
+    background-color: #7e22ce;
+    color: #fff;
+}
+.btn-export:hover {
+    background-color: #9333ea;
+}
+
+/* Animation Controls */
+.animation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.animation-controls button {
+    background: #444;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.animation-controls button.active {
+    background: #7e22ce;
+    border-color: #9333ea;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    #controls {
+        width: calc(100% - 40px);
+        max-height: 50%;
+        bottom: 20px;
+        top: auto;
+        left: 20px;
+        overflow-y: auto;
+    }
+}
+
+/* --- Stencil Panel Styling --- */
+#stencil-panel {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 320px;
+    height: calc(100vh - 40px);
+    background: #1a1a1a;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+}
+
+#stencil-upload-btn {
+    width: 100%;
+    padding: 10px;
+    background: #333;
+    border: 1px solid #555;
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.position-guide {
+    margin-top: 20px;
+    text-align: center;
+    color: #888;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#stencil-container {
+    width: 100%;
+    flex-grow: 1; /* Make it fill available space */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+    border: 1px dashed #444;
+    border-radius: 8px;
+    margin-top: 10px;
+    background-image: url('./tshirt-stencil.png'); /* IMPORTANT: Create this image and provide the correct path */
+
+}
+
+/* Styling for the draggable design elements */
+.draggable-design {
+    position: absolute;
+    cursor: grab;
+    border: 1px dashed #00aaff;
+    /* Let JS library handle width/height */
+}
+
+.draggable-design img {
+    width: 100%;
+    height: 100%;
+    pointer-events: none; /* Allows clicks to go through to the parent div */
+}

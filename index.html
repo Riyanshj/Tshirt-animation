@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D T-Shirt Customizer</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <canvas id="c"></canvas>
+
+    <div id="controls">
+        <input type="file" id="upload-design-input" accept="image/png, image/jpeg" style="display: none;">
+        <div class="main-buttons">
+            <button id="btn-upload-label" class="btn-primary">
+                Upload Your Design <i class="fa-solid fa-arrow-up-from-bracket"></i>
+            </button>
+        </div>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Garment Color</span><i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <input type="color" id="color-picker" value="#ffffff">
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">
+                    <span>Background</span><i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="accordion-content">
+                    <input type="color" id="bg-color-picker" value="#333333">
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="transparent-bg-checkbox">
+                        <label for="transparent-bg-checkbox">Transparent Background</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="animation-controls">
+            <div>
+                <label for="speed-slider">Rotation Speed:</label>
+                <input type="range" id="speed-slider" min="0" max="0.1" step="0.001" value="0.01" style="width: 100%;">
+            </div>
+            <button id="toggle-rotation-btn" class="btn-primary" style="background-color: #555; color: white;">Start Rotation</button>
+            <button id="export-video-btn" class="btn-export">Export Video</button>
+        </div>
+        <div class="export-section">
+            <button id="btn-export-png" class="btn-export">
+                Export PNG <i class="fa-solid fa-camera"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div id="stencil-panel">
+        <div class="position-guide">
+            <p>POSITION GUIDE</p>
+            <div id="stencil-container">
+            </div>
+            <button id="reset-designs-btn" class="btn-secondary" style="margin-top: 10px; cursor: pointer;">Reset</button>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://unpkg.com/three@0.165.0/build/three.module.js",
+            "three/addons/": "https://unpkg.com/three@0.165.0/examples/jsm/"
+        }
+    }
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/interactjs/dist/interact.min.js"></script>
+    <script type="module" src="main.js"></script>
+    
+</body>
+</html>
