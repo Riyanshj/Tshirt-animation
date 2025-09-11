@@ -506,47 +506,58 @@ function updateTexture() {
 
     // Clear canvas
     textureCtx.clearRect(0, 0, textureCanvas.width, textureCanvas.height);
-
+    
     // Fill with shirt base color
     textureCtx.fillStyle = colorPicker.value;
     textureCtx.fillRect(0, 0, textureCanvas.width, textureCanvas.height);
 
+    // Draw images with corrected coordinate mapping
     const stencilRect = stencilContainer.getBoundingClientRect();
-
+    
     designs2D.forEach((design) => {
         const designElement = document.getElementById(design.id);
         if (!designElement) return;
 
-        // Get element size and position
+        // Get the element's position and size
         const elementRect = designElement.getBoundingClientRect();
         const stencilContainerRect = stencilContainer.getBoundingClientRect();
-
+        
+        // Calculate position relative to stencil container
         const relativeX = elementRect.left - stencilContainerRect.left;
         const relativeY = elementRect.top - stencilContainerRect.top;
         const width = elementRect.width;
         const height = elementRect.height;
 
+        // Convert to UV coordinates (0-1 range) based on stencil dimensions
         const uvX = relativeX / stencilRect.width;
         const uvY = relativeY / stencilRect.height;
         const uvWidth = width / stencilRect.width;
         const uvHeight = height / stencilRect.height;
 
-        // 🎯 Force design into hem UV area (bottom 10% of shirt texture)
-        const hemTop = 0.9;   // 90% down texture
-        const hemHeight = 0.1; // 10% of texture height
-
+        // Map UV coordinates directly to texture coordinates
         const textureX = uvX * textureCanvas.width;
-        const textureY = (hemTop + uvY * hemHeight) * textureCanvas.height;
+        const textureY = uvY * textureCanvas.height;
         const textureWidth = uvWidth * textureCanvas.width;
-        const textureHeight = uvHeight * hemHeight * textureCanvas.height;
+        const textureHeight = uvHeight * textureCanvas.height;
 
+        // Draw the image maintaining aspect ratio
+        textureCtx.save();
+        textureCtx.globalAlpha = 1.0;
+        textureCtx.globalCompositeOperation = 'source-over';
+        textureCtx.imageSmoothingEnabled = true;
+        textureCtx.imageSmoothingQuality = 'high';
+        
+        // Draw image to exact position and size
         textureCtx.drawImage(
             design.image,
-            0, 0, design.image.naturalWidth, design.image.naturalHeight,
-            textureX, textureY, textureWidth, textureHeight
+            0, 0, design.image.naturalWidth, design.image.naturalHeight, // Source rectangle
+            textureX, textureY, textureWidth, textureHeight // Destination rectangle
         );
+        
+        textureCtx.restore();
     });
 
+    // Force texture update
     canvasTexture.needsUpdate = true;
 }
 
@@ -947,4 +958,3 @@ initKnittedEffects();
 // In your existing animate() function, add:
 updateKnitAnimation();
 */
-
