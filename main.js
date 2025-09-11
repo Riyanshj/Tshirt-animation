@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
 
 // --- Global Variables ---
 let scene, camera, renderer, orbitControls;
@@ -90,7 +91,7 @@ function init() {
     
     // Try to load the GLTF model, but provide fallback
     loader.load(
-        'models/shirt.glb',
+        './shirt.glb',
         // Success callback
         (gltf) => {
             shirtModel = gltf.scene;
@@ -889,6 +890,51 @@ function addKnitAnimationToMainLoop() {
     // Add this line to your existing animate() function:
     updateKnitAnimation();
 }
+
+function exportGLB() {
+    if (!shirtModel) {
+        alert("Model not loaded yet!");
+        return;
+    }
+
+    // Ensure texture is updated before export
+    updateTexture();
+
+    const exporter = new GLTFExporter();
+
+    exporter.parse(
+        shirtModel,
+        (result) => {
+            // Convert to Blob
+            let output;
+            if (result instanceof ArrayBuffer) {
+                output = result;
+            } else {
+                output = JSON.stringify(result, null, 2);
+            }
+
+            const blob = new Blob([output], { type: 'model/gltf-binary' });
+            const url = URL.createObjectURL(blob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'tshirt.glb';
+            link.click();
+
+            URL.revokeObjectURL(url);
+        },
+        (error) => {
+            console.error("Error exporting GLB:", error);
+        },
+        { binary: true } // Export as .glb
+    );
+}
+
+const exportGlbBtn = document.getElementById('btn-export-glb');
+if (exportGlbBtn) {
+    exportGlbBtn.addEventListener('click', exportGLB);
+}
+
 
 // ===== EXAMPLE USAGE =====
 /*
