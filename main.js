@@ -91,7 +91,7 @@ function init() {
     
     // Try to load the GLTF model, but provide fallback
     loader.load(
-        './shirt.glb',
+        '/models/shirt.glb',
         // Success callback
         (gltf) => {
             shirtModel = gltf.scene;
@@ -958,3 +958,4 @@ initKnittedEffects();
 // In your existing animate() function, add:
 updateKnitAnimation();
 */
+
